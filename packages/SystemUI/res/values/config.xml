@@ -1066,4 +1066,9 @@
     enable the desktop specific features.
     -->
     <bool name="config_enableDesktopFeatureSet">false</bool>
+
+    <!-- Lunacy: the Lunacy shell (org.webosarchive.lunacy) is the status bar. SystemUI keeps
+         its status bar views but doesn't add their window, so Lunacy's TYPE_STATUS_BAR window,
+         the only one the window manager allows, is the one apps lay out around and hide. -->
+    <bool name="config_lunacyOwnsStatusBar">false</bool>
 </resources>

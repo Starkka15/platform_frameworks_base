@@ -141,6 +141,12 @@ public class StatusBarWindowControllerImpl implements StatusBarWindowController 
 
     @Override
     public void attach() {
+        // Lunacy: the Lunacy shell adds the status bar window instead (config_lunacyOwnsStatusBar).
+        // Not attached, apply() leaves the window alone.
+        if (mContext.getResources().getBoolean(R.bool.config_lunacyOwnsStatusBar)) {
+            Log.i(TAG, "Lunacy owns the status bar; SystemUI's window not added");
+            return;
+        }
         // Now that the status bar window encompasses the sliding panel and its
         // translucent backdrop, the entire thing is made TRANSLUCENT and is
         // hardware-accelerated.
